@@ -1,5 +1,6 @@
 #pragma once
 
-#define IDD_PROFILE_NAME 101
+#define IDI_APP_ICON 101
+#define IDD_PROFILE_NAME 102
 #define IDC_PROFILE_PROMPT 1001
 #define IDC_PROFILE_NAME 1002

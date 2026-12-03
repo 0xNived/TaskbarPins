@@ -1,6 +1,7 @@
 #include "TrayApp.h"
 
 #include "InputDialog.h"
+#include "resource.h"
 
 #include <commctrl.h>
 
@@ -30,7 +31,13 @@ bool TrayApp::Start(HINSTANCE instance) {
     WNDCLASSEXW windowClass{sizeof(windowClass)};
     windowClass.lpfnWndProc = WindowProc;
     windowClass.hInstance = instance;
-    windowClass.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    windowClass.hIcon = static_cast<HICON>(LoadImageW(
+        instance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON, 0, 0,
+        LR_DEFAULTSIZE | LR_SHARED));
+    windowClass.hIconSm = static_cast<HICON>(LoadImageW(
+        instance, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON),
+        LR_SHARED));
     windowClass.hCursor = LoadCursorW(nullptr, IDC_ARROW);
     windowClass.lpszClassName = kWindowClass;
     if (!RegisterClassExW(&windowClass) &&
@@ -105,7 +112,10 @@ void TrayApp::AddTrayIcon() {
     icon_.uID = kTrayId;
     icon_.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP | NIF_SHOWTIP;
     icon_.uCallbackMessage = kTrayMessage;
-    icon_.hIcon = LoadIconW(nullptr, IDI_APPLICATION);
+    icon_.hIcon = static_cast<HICON>(LoadImageW(
+        instance_, MAKEINTRESOURCEW(IDI_APP_ICON), IMAGE_ICON,
+        GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON),
+        LR_SHARED));
     wcscpy_s(icon_.szTip, L"TaskbarPins");
     Shell_NotifyIconW(NIM_ADD, &icon_);
     icon_.uVersion = NOTIFYICON_VERSION_4;
@@ -141,15 +151,15 @@ void TrayApp::ShowMenu() {
     }
 
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, kSaveProfile, L"Save current pins as profile…");
+    AppendMenuW(menu, MF_STRING, kSaveProfile, L"&New profile...");
     AppendMenuW(menu, active ? MF_STRING : MF_STRING | MF_DISABLED,
-                kUpdateProfile, L"Update active profile");
+                kUpdateProfile, L"&Update profile");
     AppendMenuW(menu, active ? MF_STRING : MF_STRING | MF_DISABLED,
-                kRenameProfile, L"Rename active profile…");
+                kRenameProfile, L"&Rename profile...");
     AppendMenuW(menu, active ? MF_STRING : MF_STRING | MF_DISABLED,
-                kDeleteProfile, L"Delete active profile…");
+                kDeleteProfile, L"&Delete profile...");
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
-    AppendMenuW(menu, MF_STRING, kExit, L"Exit");
+    AppendMenuW(menu, MF_STRING, kExit, L"E&xit");
 
     POINT cursor{};
     GetCursorPos(&cursor);
