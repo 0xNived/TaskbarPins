@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        run: msbuild TaskbarPins.sln /m /p:Configuration=Release /p:Platform=x64
+
+      - name: Test
+        run: .\bin\x64\Release\TaskbarPins.Tests.exe
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create $env:GITHUB_REF_NAME .\bin\x64\Release\TaskbarPins.exe --generate-notes --title "TaskbarPins $env:GITHUB_REF_NAME"
