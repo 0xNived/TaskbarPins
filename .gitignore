@@ -1,0 +1,12 @@
+.agent/
+.agent
+/.agent
+.vs/
+bin/
+obj/
+x64/
+TaskbarPins/
+TaskbarPi.*/
+*.user
+*.suo
+

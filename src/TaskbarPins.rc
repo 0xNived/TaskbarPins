@@ -1,0 +1,15 @@
+#include "resource.h"
+#include <windows.h>
+
+#pragma code_page(65001)
+
+IDD_PROFILE_NAME DIALOGEX 0, 0, 230, 78
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "TaskbarPins"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT           "Profile name", IDC_PROFILE_PROMPT, 10, 10, 210, 12
+    EDITTEXT        IDC_PROFILE_NAME, 10, 27, 210, 14, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "Save", IDOK, 114, 54, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 170, 54, 50, 14
+END

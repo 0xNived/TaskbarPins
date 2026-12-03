@@ -1,0 +1,5 @@
+#pragma once
+
+#define IDD_PROFILE_NAME 101
+#define IDC_PROFILE_PROMPT 1001
+#define IDC_PROFILE_NAME 1002
